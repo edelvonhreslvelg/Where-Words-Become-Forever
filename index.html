@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050306">
+<title>A Rose Made of Words</title>
+
+<style>
+:root {
+  --black: #050306;
+  --wine: #68152f;
+  --red: #a52b50;
+  --pink: #e7a0b4;
+  --green: #39b76b;
+  --gold: #e6c16c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: #f5dce5;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #260b182e, transparent 60%),
+    linear-gradient(135deg, #080509, #030204);
+  z-index: -2;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 55px 20px;
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+.eyebrow {
+  color: #b96c83;
+  font: 11px monospace;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+h1, h2, p { max-width: 700px; }
+
+h1 {
+  font-size: clamp(30px, 7vw, 58px);
+  font-weight: normal;
+  color: #f0c3d0;
+  text-shadow: 0 0 25px #a32d52;
+}
+
+h2 {
+  font-weight: normal;
+  color: #e8a4b8;
+  font-size: clamp(25px, 6vw, 40px);
+}
+
+.subtitle {
+  color: #a98792;
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+button {
+  background: #210b16;
+  border: 1px solid #87334e;
+  color: #f0c2d0;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-family: monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.96);
+  background: #50152d;
+}
+
+button:hover {
+  box-shadow: 0 0 20px #9c3150;
+}
+
+.small {
+  font: 11px monospace;
+  color: #96717e;
+  margin-top: 20px;
+}
+
+/* INTRO */
+
+#intro {
+  overflow: hidden;
+}
+
+.rose-container {
+  width: min(94vw, 490px);
+  height: min(110vw, 550px);
+  max-height: 550px;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  margin: -5px 0;
+}
+
+#rose {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  animation: roseTurn 22s linear infinite;
+  filter: drop-shadow(0 0 12px #801c3e);
+}
+
+#rose.paused {
+  animation-play-state: paused;
+}
+
+@keyframes roseTurn {
+  from { transform: rotateY(0deg) rotateX(5deg); }
+  to { transform: rotateY(360deg) rotateX(5deg); }
+}
+
+.petal-shape {
+  fill: url(#petalGradient);
+  stroke: #b04462;
+  stroke-width: 1.3;
+}
+
+.petal-words {
+  fill: #f2b1c2;
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.center-rose {
+  fill: #e5a0b3;
+  filter: drop-shadow(0 0 8px #f05c89);
+}
+
+.stem {
+  fill: none;
+  stroke: #38a45e;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.green-code {
+  fill: #66d58c;
+  font: 9px monospace;
+  letter-spacing: 1px;
+}
+
+.leaf {
+  fill: #103c28;
+  stroke: #42a76b;
+  stroke-width: 2;
+}
+
+.rose-touch {
+  cursor: pointer;
+}
+
+.rose-touch:active {
+  opacity: .7;
+}
+
+.intro-message {
+  margin-top: -20px;
+}
+
+.intro-message h2 {
+  margin-bottom: 5px;
+  font-size: clamp(24px, 5vw, 36px);
+}
+
+.intro-message p {
+  color: #b77c90;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+/* DISCOVERY */
+
+#discover {
+  background: linear-gradient(180deg, #050306, #10050c);
+}
+
+.stars {
+  width: min(90vw, 450px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 35px 0;
+}
+
+.star {
+  min-height: 110px;
+  border: 1px solid #542039;
+  background: #130812;
+  color: #e6a3b8;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 24px;
+  box-shadow: 0 0 20px #4c10251c;
+}
+
+.star span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a8798b;
+}
+
+#discoveryMessage {
+  min-height: 70px;
+  max-width: 480px;
+  color: #e7b5c5;
+  line-height: 1.9;
+  padding: 12px;
+}
+
+/* SECRET CODE */
+
+#secret {
+  background:
+    radial-gradient(ellipse at center, #0d281a 0%, #050306 65%);
+}
+
+.terminal {
+  width: min(90vw, 340px);
+  padding: 25px;
+  background: #050b08;
+  border: 1px solid #26764a;
+  box-shadow: 0 0 30px #17643b38;
+  border-radius: 12px;
+}
+
+.terminal-title {
+  color: #53d58a;
+  font: 11px monospace;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+#display {
+  min-height: 48px;
+  border-bottom: 1px solid #27764b;
+  color: #79e7a4;
+  font: 23px monospace;
+  letter-spacing: 7px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.keypad button {
+  border-color: #276344;
+  color: #7de8a6;
+  background: #07140c;
+  border-radius: 7px;
+  font-size: 17px;
+}
+
+.keypad button:hover {
+  background: #143522;
+}
+
+#codeMessage {
+  min-height: 25px;
+  color: #7be8a3;
+  font: 11px monospace;
+  margin-top: 18px;
+}
+
+/* UNLOCKED */
+
+#unlocked {
+  background:
+    radial-gradient(ellipse at center, #301021, #080408 70%);
+}
+
+.unlock-symbol {
+  font-size: 45px;
+  color: #e5a2b9;
+  text-shadow: 0 0 25px #bd426b;
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.13); }
+}
+
+.words {
+  max-width: 550px;
+  line-height: 2.3;
+  color: #e6b9c8;
+  font-size: clamp(16px, 3.5vw, 20px);
+  padding: 15px;
+}
+
+.words strong {
+  color: #f3a5bf;
+  font-weight: normal;
+}
+
+/* DANCING CODE COUPLE */
+
+#dance {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 55%, #1b101c, #040306 72%);
+}
+
+.dance-stage {
+  width: min(96vw, 570px);
+  height: min(110vw, 480px);
+  max-height: 480px;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  margin: 10px 0;
+}
+
+#couple {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: coupleTurn 12s ease-in-out infinite;
+  transform-origin: center;
+  filter: drop-shadow(0 0 12px #8d5b79);
+}
+
+@keyframes coupleTurn {
+  0%, 100% { transform: rotateY(-12deg) rotateZ(-2deg); }
+  50% { transform: rotateY(12deg) rotateZ(2deg); }
+}
+
+.dance-code {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.girl-code { fill: #f2e9ed; }
+.girl-hair { fill: #f0c64e; }
+.boy-code { fill: #55505a; }
+.boy-hair { fill: #9c633c; }
+
+.final-text {
+  color: #d7b2c1;
+  letter-spacing: 2px;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 450px;
+}
+
+footer {
+  color: #715363;
+  font: 10px monospace;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- SECTION 1: THE ROSE -->
+
+<section id="intro">
+
+<div class="eyebrow">A little universe made of words</div>
+
+<div class="rose-container">
+<svg id="rose" viewBox="0 0 400 500"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+  <linearGradient id="petalGradient" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#b83d60"/>
+    <stop offset="50%" stop-color="#6c1433"/>
+    <stop offset="100%" stop-color="#280713"/>
+  </linearGradient>
+
+  <path id="stemPath"
+    d="M200 285 C185 340 220 395 198 475"/>
+
+  <path id="petalPath"
+    d="M200 240 C145 210 120 135 160 65
+    C190 18 215 28 240 72
+    C275 135 250 205 200 240"/>
+
+  <path id="leafPath"
+    d="M198 360 C145 300 65 325 80 375
+    C110 410 165 390 198 360"/>
+
+</defs>
+
+<!-- Stem -->
+<path class="stem" d="M200 275 C185 340 220 395 198 475"/>
+
+<text class="green-code">
+  <textPath href="#stemPath" startOffset="0%">
+    01 { LOVE } 0101 &lt; HEART &gt; 0110 { DREAM } 01 { FOREVER } 0101
+  </textPath>
+</text>
+
+<!-- Leaves -->
+<path class="leaf"
+d="M198 370 C145 300 65 325 80 375
+C110 410 165 390 198 370Z"/>
+
+<path class="leaf"
+d="M205 410 C250 340 325 355 320 400
+C290 440 240 435 205 410Z"/>
+
+<path id="leafWords1"
+d="M85 366 Q140 342 185 372" fill="none"/>
+
+<path id="leafWords2"
+d="M218 410 Q270 370 315 395" fill="none"/>
+
+<text class="green-code">
+  <textPath href="#leafWords1">0101 LOVE 0110 DREAM 0101 LOVE</textPath>
+</text>
+
+<text class="green-code">
+  <textPath href="#leafWords2">0110 HEART 0101 DREAM 0110</textPath>
+</text>
+
+<!-- Petals are generated from text-filled curved paths -->
+<g id="petalLayers"></g>
+
+<!-- Rose centre -->
+<circle cx="200" cy="205" r="22" fill="#6c1536"/>
+<circle cx="200" cy="205" r="13" class="center-rose"/>
+<circle cx="200" cy="205" r="5" fill="#f8d5df"/>
+
+</svg>
+</div>
+
+<div class="intro-message">
+<h2>It's you, only you.</h2>
+<p>The only one.</p>
+<p>Come back.</p>
+</div>
+
+<button onclick="toggleRose()">Pause the rose</button>
+<p class="small">TOUCH THE PETALS · THERE ARE WORDS HIDDEN INSIDE</p>
+<button onclick="goTo('discover')">Discover what is hidden ↓</button>
+
+</section>
+
+
+<!-- SECTION 2: DISCOVER -->
+
+<section id="discover">
+
+<div class="eyebrow">Every little detail has a meaning</div>
+<h2>Some words are waiting for you.</h2>
+<p class="subtitle">Touch each symbol and discover a hidden message.</p>
+
+<div class="stars">
+
+<button class="star" onclick="reveal(0)">
+✧ <span>01 · A THOUGHT</span>
+</button>
+
+<button class="star" onclick="reveal(1)">
+✦ <span>02 · A DREAM</span>
+</button>
+
+<button class="star" onclick="reveal(2)">
+❋ <span>03 · A REMINDER</span>
+</button>
+
+<button class="star" onclick="reveal(3)">
+♡ <span>04 · A SECRET</span>
+</button>
+
+</div>
+
+<div id="discoveryMessage">
+The smallest things can hold the biggest meanings.
+</div>
+
+<button onclick="goTo('secret')">Continue ↓</button>
+
+</section>
+
+
+<!-- SECTION 3: PASSWORD -->
+
+<section id="secret">
+
+<div class="eyebrow">A little challenge</div>
+<h2>The secret terminal</h2>
+
+<p class="subtitle">
+Some doors open only with the right combination.
+</p>
+
+<div class="terminal">
+
+<div class="terminal-title">SYSTEM ACCESS // RESTRICTED</div>
+
+<div id="display">______</div>
+
+<div class="keypad">
+<button onclick="pressKey('1')">1</button>
+<button onclick="pressKey('2')">2</button>
+<button onclick="pressKey('3')">3</button>
+<button onclick="pressKey('4')">4</button>
+<button onclick="pressKey('5')">5</button>
+<button onclick="pressKey('6')">6</button>
+<button onclick="pressKey('7')">7</button>
+<button onclick="pressKey('8')">8</button>
+<button onclick="pressKey('9')">9</button>
+<button onclick="clearCode()">C</button>
+<button onclick="pressKey('0')">0</button>
+<button onclick="checkCode()">↵</button>
+</div>
+
+<div id="codeMessage">ENTER THE SIX DIGIT CODE</div>
+
+</div>
+
+<p class="small">A DATE CONNECTED TO A NEW BEGINNING.</p>
+
+</section>
+
+
+<!-- SECTION 4: UNLOCKED -->
+
+<section id="unlocked" class="hidden">
+
+<div class="unlock-symbol">✧</div>
+
+<div class="eyebrow">ACCESS GRANTED</div>
+
+<h2>You found the hidden words.</h2>
+
+<div class="words">
+
+<p>Some people make you see the world a little differently.</p>
+
+<p>Some minds make you curious. Some dreams make you look closer.</p>
+
+<p><strong>Never stop building the things you imagine.</strong></p>
+
+<p>Never let the difficult days make you forget how far you can go.</p>
+
+<p>And when you look at the stars, remember that you can become one of them.</p>
+
+</div>
+
+<button onclick="goTo('dance')">Discover the final scene ↓</button>
+
+</section>
+
+
+<!-- SECTION 5: THE DANCE -->
+
+<section id="dance" class="hidden">
+
+<div class="eyebrow">Two figures · One little universe</div>
+
+<h2>A dance written in code.</h2>
+
+<div class="dance-stage">
+
+<svg id="couple" viewBox="0 0 500 430"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<!-- Girl's dress and body -->
+<clipPath id="girlBody">
+  <path d="
+  M170 150
+  C145 165 125 185 125 220
+  L90 365
+  Q160 395 225 365
+  L190 220
+  C205 190 195 165 170 150Z"/>
+</clipPath>
+
+<clipPath id="girlHead">
+  <ellipse cx="168" cy="105" rx="35" ry="43"/>
+</clipPath>
+
+<clipPath id="girlHair">
+  <path d="
+  M133 112
+  Q110 60 160 47
+  Q220 40 207 115
+  L205 170
+  Q190 145 185 120
+  Q155 155 133 112Z"/>
+</clipPath>
+
+<!-- Boy's suit -->
+<clipPath id="boyBody">
+  <path d="
+  M300 150
+  Q330 135 350 155
+  L385 185
+  L420 285
+  L365 310
+  L350 225
+  L350 365
+  L270 365
+  L270 225
+  L250 290
+  L210 260
+  L255 175Z"/>
+</clipPath>
+
+<clipPath id="boyHead">
+  <ellipse cx="330" cy="105" rx="36" ry="43"/>
+</clipPath>
+
+<clipPath id="boyHair">
+  <path d="
+  M294 94
+  Q290 55 325 48
+  Q375 40 370 95
+  Q345 80 320 88
+  Q307 95 294 94Z"/>
+</clipPath>
+
+</defs>
+
+<!-- Arms reaching around each other -->
+<path d="M180 180 Q245 125 300 190"
+  fill="none" stroke="#d7a2b5" stroke-width="13"
+  stroke-linecap="round"/>
+
+<path d="M320 180 Q250 115 190 200"
+  fill="none" stroke="#5b4b55" stroke-width="13"
+  stroke-linecap="round"/>
+
+<!-- Girl's dress silhouette -->
+<path d="
+M170 150
+C145 165 125 185 125 220
+L90 365
+Q160 395 225 365
+L190 220
+C205 190 195 165 170 150Z"
+fill="#e8e2e5"/>
+
+<g clip-path="url(#girlBody)">
+  <rect x="80" y="140" width="160" height="270" fill="#eee7eb"/>
+  <g class="dance-code girl-code" id="girlDressText"></g>
+</g>
+
+<!-- Girl's head -->
+<ellipse cx="168" cy="105" rx="35" ry="43" fill="#e9c2c6"/>
+
+<!-- Hair -->
+<path d="
+M133 112
+Q110 60 160 47
+Q220 40 207 115
+L205 170
+Q190 145 185 120
+Q155 155 133 112Z"
+fill="#e6c14f"/>
+
+<g clip-path="url(#girlHair)">
+  <g class="dance-code girl-hair" id="girlHairText"></g>
+</g>
+
+<!-- Boy's suit -->
+<path d="
+M300 150
+Q330 135 350 155
+L385 185
+L420 285
+L365 310
+L350 225
+L350 365
+L270 365
+L270 225
+L250 290
+L210 260
+L255 175Z"
+fill="#29262d"/>
+
+<g clip-path="url(#boyBody)">
+  <g class="dance-code boy-code" id="boySuitText"></g>
+</g>
+
+<!-- White shirt and bow tie -->
+<path d="M310 150 L330 170 L350 150 L345 250 L315 250Z"
+fill="#e9e2e6"/>
+
+<path d="M310 153 L330 165 L350 153 L339 185 L320 185Z"
+fill="#171319"/>
+
+<!-- Boy's head -->
+<ellipse cx="330" cy="105" rx="36" ry="43" fill="#d2a17d"/>
+
+<!-- Boy's hair -->
+<path d="
+M294 94
+Q290 55 325 48
+Q375 40 370 95
+Q345 80 320 88
+Q307 95 294 94Z"
+fill="#91603d"/>
+
+<g clip-path="url(#boyHair)">
+  <g class="dance-code boy-hair" id="boyHairText"></g>
+</g>
+
+<!-- Joined hands -->
+<circle cx="250" cy="170" r="10" fill="#e4b7aa"/>
+<circle cx="260" cy="170" r="8" fill="#c99a85"/>
+
+<!-- Floating code -->
+<g fill="#b47b98" font-family="monospace" font-size="9"
+opacity=".65">
+  <text x="45" y="80">01  LOVE  0110</text>
+  <text x="370" y="70">DREAM  0101</text>
+  <text x="40" y="320">0101  HEART</text>
+  <text x="390" y="350">FOREVER 01</text>
+</g>
+
+</svg>
+
+</div>
+
+<p class="final-text">
+Two different worlds, connected in a dance of letters, dreams and possibilities.
+</p>
+
+<p class="small">THE END IS JUST ANOTHER BEGINNING.</p>
+
+<button onclick="goTo('intro')">Return to the rose ↺</button>
+
+<footer>01 · 10 · 01 · MADE OF WORDS · 01 · 10 · 01</footer>
+
+</section>
+
+
+<script>
+
+/* MATRIX BACKGROUND */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let drops = [];
+
+function resizeMatrix() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  drops = Array(Math.ceil(canvas.width / 18)).fill(1);
+}
+
+window.addEventListener("resize", resizeMatrix);
+resizeMatrix();
+
+function matrixDraw() {
+  ctx.fillStyle = "rgba(5,3,6,.16)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const characters = "0101{}<>LOVEHEART";
+
+  drops.forEach((y, i) => {
+    ctx.fillStyle = i % 3 === 0 ? "#328a54" : "#6a2541";
+    ctx.font = "11px monospace";
+
+    const char = characters[
+      Math.floor(Math.random() * characters.length)
+    ];
+
+    ctx.fillText(char, i * 18, y * 18);
+
+    if (y * 18 > canvas.height && Math.random() > .97) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  });
+
+  requestAnimationFrame(matrixDraw);
+}
+
+matrixDraw();
+
+
+/* CREATE THE ROSE PETALS */
+
+const petals = document.getElementById("petalLayers");
+
+let petalNumber = 0;
+
+for (let layer = 0; layer < 3; layer++) {
+
+  const count = layer === 0 ? 9 : 8;
+
+  for (let i = 0; i < count; i++) {
+
+    const angle = i * (360 / count) + layer * 19;
+    const scale = 1 - layer * .19;
+
+    const group = document.createElementNS(
+      "http://www.w3.org/2000/svg", "g"
+    );
+
+    group.setAttribute(
+      "transform",
+      `rotate(${angle} 200 205) translate(200 205) scale(${scale}) translate(-200 -205)`
+    );
+
+    group.setAttribute("class", "rose-touch");
+
+    const shape = document.createElementNS(
+      "http://www.w3.org/2000/svg", "path"
+    );
+
+    shape.setAttribute("d",
+      "M200 240 C145 210 120 135 160 65 C190 18 215 28 240 72 C275 135 250 205 200 240Z"
+    );
+
+    shape.setAttribute("class", "petal-shape");
+    group.appendChild(shape);
+
+    // Repeated curved lines of I love you
+    for (let line = 0; line < 6; line++) {
+
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg", "path"
+      );
+
+      const y = 75 + line * 23;
+
+      path.setAttribute("id", "petalTextPath" + petalNumber + "_" + line);
+      path.setAttribute("d",
+        `M155 ${y} Q200 ${y - 18} 245 ${y}`
+      );
+
+      path.setAttribute("fill", "none");
+      group.appendChild(path);
+
+      const text = document.createElementNS(
+        "http://www.w3.org/2000/svg", "text"
+      );
+
+      text.setAttribute("class", "petal-words");
+
+      const textPath = document.createElementNS(
+        "http://www.w3.org/2000/svg", "textPath"
+      );
+
+      textPath.setAttribute(
+        "href", "#petalTextPath" + petalNumber + "_" + line
+      );
+
+      textPath.textContent =
+        "I love you · I love you · I love you ·";
+
+      text.appendChild(textPath);
+      group.appendChild(text);
+    }
+
+    group.addEventListener("click", () => {
+      revealPetal();
+    });
+
+    petals.appendChild(group);
+    petalNumber++;
+  }
+}
+
+
+/* ROSE INTERACTION */
+
+let rosePaused = false;
+
+function toggleRose() {
+  rosePaused = !rosePaused;
+
+  document.getElementById("rose").classList.toggle(
+    "paused", rosePaused
+  );
+
+  event.target.textContent = rosePaused
+    ? "Resume the rose"
+    : "Pause the rose";
+}
+
+let petalCount = 0;
+
+function revealPetal() {
+
+  const messages = [
+    "A beautiful mind is worth admiring.",
+    "Keep creating. Keep dreaming.",
+    "The stars are not the only things worth looking at.",
+    "Your ideas can become something extraordinary."
+  ];
+
+  document.getElementById("discoveryMessage").textContent =
+    messages[petalCount % messages.length];
+
+  petalCount++;
+}
+
+
+/* HIDDEN STARS */
+
+const hiddenMessages = [
+  "I admire the curiosity that makes you keep exploring.",
+  "May every dream you build become a new possibility.",
+  "Never underestimate the things your mind can create.",
+  "Some of the brightest stars are still becoming."
+];
+
+function reveal(index) {
+  document.getElementById("discoveryMessage").textContent =
+    hiddenMessages[index];
+}
+
+
+/* NAVIGATION */
+
+function goTo(id) {
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+
+/* SECRET PASSWORD */
+
+let entered = "";
+const password = "311226";
+
+function updateDisplay() {
+  document.getElementById("display").textContent =
+    entered.padEnd(6, "_");
+}
+
+function pressKey(number) {
+
+  if (entered.length >= 6) return;
+
+  entered += number;
+  updateDisplay();
+
+  document.getElementById("codeMessage").textContent =
+    "ENTERING ACCESS CODE...";
+}
+
+function clearCode() {
+  entered = "";
+  updateDisplay();
+
+  document.getElementById("codeMessage").textContent =
+    "ENTER THE SIX DIGIT CODE";
+}
+
+function checkCode() {
+
+  if (entered === password) {
+
+    document.getElementById("codeMessage").textContent =
+      "ACCESS GRANTED";
+
+    document.getElementById("unlocked").classList.remove("hidden");
+    document.getElementById("dance").classList.remove("hidden");
+
+    setTimeout(() => {
+      goTo("unlocked");
+    }, 500);
+
+  } else {
+
+    document.getElementById("codeMessage").textContent =
+      "ACCESS DENIED · TRY AGAIN";
+
+    entered = "";
+    updateDisplay();
+  }
+}
+
+
+/* CREATE TEXT-BASED DANCING FIGURES */
+
+function fillCode(id, rows, text, spacing) {
+
+  const group = document.getElementById(id);
+
+  for (let i = 0; i < rows; i++) {
+
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg", "text"
+    );
+
+    line.setAttribute("x", "75");
+    line.setAttribute("y", 175 + i * spacing);
+    line.setAttribute("class", "dance-code")
